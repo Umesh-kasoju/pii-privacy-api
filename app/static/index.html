@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>PrivateText — PII protection workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="PrivateText overview">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span>PrivateText<small>PRIVACY WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="analyze"><span class="nav-icon">⌕</span>Analyze text<span class="nav-new">NEW</span></button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label nav-section-label">THE PIPELINE</div>
+        <button class="nav-item" data-page="pipeline"><span class="nav-icon">◉</span>System workflow</button>
+        <button class="nav-item" data-page="models"><span class="nav-icon">◈</span>Model ensemble</button>
+        <button class="nav-item" data-page="thresholds"><span class="nav-icon">⌁</span>Risk thresholds</button>
+        <button class="nav-item" data-page="regex"><span class="nav-icon">⌗</span>Regex detection</button>
+        <button class="nav-item" data-page="redaction"><span class="nav-icon">▤</span>Fusion & redaction</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>Analysis history<span class="history-count" id="history-badge">—</span></button>
+        <button class="nav-item" data-page="privacy"><span class="nav-icon">♧</span>Privacy design</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-icon">⌑</span><div><b>Local workspace</b><small>Analysis runs on this API</small></div><span class="live-dot"></span></div>
+        <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API documentation <span>↗</span></a>
+        <div class="version-label">PII DETECTION MVP <span>v0.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>Privacy workspace</span><b>/</b><strong id="current-section">Overview</strong></div>
+        <div class="top-actions"><span class="system-status"><i class="live-dot"></i><span id="system-status-text">Checking system</span></span><span class="top-avatar">U</span></div>
+      </header>
+
+      <div class="content-area">
+        <section class="page active" id="page-overview" data-title="Overview">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> CONTEXT-AWARE PRIVACY</div><h1>Good to see you.<br><span>Let’s protect some text.</span></h1><p class="page-lede">Detect sensitive information, review the pipeline, and create a share-ready redacted copy.</p></div>
+            <button class="primary-button" data-go="analyze"><span>Start an analysis</span><b>↗</b></button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>ANALYSES SAVED</span><span class="stat-icon green">◷</span></div><strong id="stat-analyses">—</strong><small>Sanitized results in PostgreSQL</small></article>
+            <article class="stat-card"><div class="stat-top"><span>DETECTION SOURCES</span><span class="stat-icon lilac">✳</span></div><strong>2 + rules</strong><small>Transformer ensemble and regex layer</small></article>
+            <article class="stat-card"><div class="stat-top"><span>PII CATEGORIES</span><span class="stat-icon amber">◈</span></div><strong id="stat-categories">—</strong><small>Configured risk thresholds</small></article>
+            <article class="stat-card"><div class="stat-top"><span>DATABASE</span><span class="stat-icon blue">▤</span></div><strong class="status-value" id="stat-database">Checking</strong><small>Analysis metadata store</small></article>
+          </div>
+          <div class="overview-grid">
+            <article class="surface workflow-card">
+              <div class="section-heading"><div><div class="eyebrow">END-TO-END FLOW</div><h2>One pipeline. Multiple safeguards.</h2></div><button class="quiet-link" data-go="pipeline">Explore pipeline <span>→</span></button></div>
+              <div class="flowline">
+                <div class="flow-node"><span class="flow-icon">Aa</span><b>Text input</b><small>Validate</small></div><span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-icon violet">◈</span><b>Two models</b><small>Contextual NER</small></div><span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-icon amber">⌁</span><b>Soft vote</b><small>Risk thresholds</small></div><span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-icon coral">⌗</span><b>Regex</b><small>Structured PII</small></div><span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-icon teal">▤</span><b>Redact</b><small>Sanitized output</small></div>
+              </div>
+              <div class="flow-caption"><span class="mini-check">✓</span> Overlapping model and regex spans are fused before masking.</div>
+            </article>
+            <article class="surface recent-card">
+              <div class="section-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent analyses</h2></div><button class="quiet-link" data-go="history">View all <span>→</span></button></div>
+              <div id="overview-history" class="recent-list"><div class="loading-row">Loading recent analyses…</div></div>
+            </article>
+          </div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><b>Prototype note</b> The configured checkpoints are general NER models. The pipeline is implemented, but detection accuracy must be evaluated on a representative PII dataset before drawing performance conclusions.</p><button class="quiet-link" data-go="models">About the models <span>→</span></button></div>
+        </section>
+
+        <section class="page" id="page-analyze" data-title="Analyze text">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SECURE TEXT WORKBENCH</div><h1>Analyze and redact</h1><p class="page-lede">Paste text to run it through the full detection pipeline. Original values are never shown in the result details.</p></div><div class="privacy-pill"><span>◈</span> Raw input is not stored</div></div>
+          <div class="analysis-layout">
+            <article class="surface compose-card">
+              <div class="card-title-row"><div><span class="step-chip">01</span><div><h2>Text to analyze</h2><p>Enter unstructured text below</p></div></div><button class="text-button" id="clear-button">Clear</button></div>
+              <div class="profile-control"><div class="profile-control-heading"><b>Detection sensitivity</b><span>Choose per analysis</span></div><div class="profile-options" role="group" aria-label="Detection sensitivity profile"><button class="profile-option selected" type="button" data-profile="balanced" aria-pressed="true"><span>Balanced</span><small>Current defaults</small></button><button class="profile-option" type="button" data-profile="sensitive" aria-pressed="false"><span>More sensitive</span><small>Lower cutoffs</small></button><button class="profile-option" type="button" data-profile="selective" aria-pressed="false"><span>More selective</span><small>Higher cutoffs</small></button></div><p class="profile-description" id="profile-description">Uses the configured category thresholds. Regex checks are unchanged.</p></div>
+              <textarea id="source-text" maxlength="20000" placeholder="Paste or type text here…&#10;&#10;For example: Please contact Alex at alex@example.com."></textarea>
+              <div class="compose-bottom"><span id="char-count">0 / 20,000</span><button class="primary-button" id="analyze-button"><span class="button-label">Analyze text</span><b>→</b></button></div>
+              <div class="input-assurance"><span>◈</span><span>Original text is analyzed in memory and discarded after the request. Only the redacted output and analysis metadata are saved.</span></div>
+            </article>
+            <article class="surface output-card" id="result-panel" aria-live="polite" aria-busy="false">
+              <div class="card-title-row"><div><span class="step-chip output-step">02</span><div><h2>Privacy-safe output</h2><p id="output-subtitle">Your redacted text will appear here</p></div></div><button class="text-button" id="copy-button" disabled>Copy</button></div>
+              <div class="result-content" id="result-content"><div class="output-empty"><span>✳</span><p>Ready when you are</p><small>Run an analysis to view the sanitized result</small></div></div>
+              <div class="result-footer" id="result-footer" hidden><span id="detection-summary"></span><span class="saved-label"><i></i> Saved safely</span></div>
+              <div class="analysis-details" id="analysis-details" hidden>
+                <div class="subsection-header"><h3>Detected spans</h3><span>Matched values are hidden</span></div>
+                <div class="detection-list" id="detection-list"></div>
+                <div class="inline-pipeline"><span>PIPELINE COMPLETED</span><b id="model-caption">Two-model ensemble</b><em id="profile-caption">Balanced</em><button class="quiet-link" data-go="pipeline">View stages →</button></div>
+                <details class="threshold-details"><summary>Configured risk thresholds</summary><div class="threshold-list" id="threshold-list"></div></details>
+              </div>
+            </article>
+          </div>
+          <div id="message" class="message" role="alert" hidden></div>
+          <div class="tip-row"><span class="tip-icon">✦</span><p><b>Tip:</b> Try a sentence with an email address or phone number to see the supplementary regex detector in action.</p><button class="text-button" id="load-example">Load example</button></div>
+        </section>
+
+        <section class="page" id="page-pipeline" data-title="System workflow">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM ARCHITECTURE</div><h1>From raw text to safe output</h1><p class="page-lede">The project’s activity flow, presented step by step. Each stage contributes to the final privacy-preserving result.</p></div><button class="primary-button" data-go="analyze"><span>Try the pipeline</span><b>↗</b></button></div>
+          <div class="pipeline-banner"><div class="pipeline-banner-icon">✳</div><div><b>PII Detection &amp; Privacy Preservation</b><p>Text input → model ensemble → risk controls → supplemental patterns → span fusion → redaction</p></div><span class="live-badge"><i class="live-dot"></i> READY</span></div>
+          <div class="stage-list">
+            <article class="stage-card"><div class="stage-number">01</div><div class="stage-icon sage">Aa</div><div class="stage-copy"><div class="stage-meta">INPUT &amp; PREPROCESSING</div><h2>Validate and tokenize text</h2><p>Accept unstructured text, check its length, normalize horizontal whitespace, and tokenize it with each model’s fast tokenizer to keep source offsets.</p><div class="stage-tags"><span>Text validation</span><span>Unicode-safe offsets</span><span>Tokenization</span></div></div><div class="stage-status">Implemented</div></article>
+            <article class="stage-card"><div class="stage-number">02</div><div class="stage-icon violet">◈</div><div class="stage-copy"><div class="stage-meta">CONTEXTUAL ENTITY RECOGNITION</div><h2>Run DeBERTaV3 and RoBERTa</h2><p>Each token classifier scores contextual entity labels. Predictions are aligned to character offsets so the two model outputs can be compared.</p><div class="stage-tags"><span>DeBERTaV3</span><span>RoBERTa</span><span>Token scores</span></div></div><div class="stage-status">Implemented</div></article>
+            <article class="stage-card"><div class="stage-number">03</div><div class="stage-icon amber">⌁</div><div class="stage-copy"><div class="stage-meta">ENSEMBLE &amp; RISK CONTROL</div><h2>Soft-vote, then apply thresholds</h2><p>Equal-weight model probabilities are combined per character. Category-specific confidence thresholds control which model spans proceed.</p><div class="stage-tags"><span>Equal-weight soft voting</span><span>Category-specific cutoffs</span></div><button class="inline-link" data-go="thresholds">Review configured thresholds →</button></div><div class="stage-status">Implemented</div></article>
+            <article class="stage-card"><div class="stage-number">04</div><div class="stage-icon coral">⌗</div><div class="stage-copy"><div class="stage-meta">SUPPLEMENTARY DETECTION</div><h2>Check structured PII patterns</h2><p>Regex supplements model results for structured identifiers that have recognizable formats, including credit card numbers with a Luhn check.</p><div class="stage-tags"><span>Email</span><span>Phone</span><span>SSN</span><span>Credit card</span></div><button class="inline-link" data-go="regex">See regex coverage →</button></div><div class="stage-status">Implemented</div></article>
+            <article class="stage-card"><div class="stage-number">05</div><div class="stage-icon teal">⫶</div><div class="stage-copy"><div class="stage-meta">SPAN FUSION</div><h2>Fuse overlapping detections</h2><p>Overlapping model and regex spans are merged. Structured regex categories take precedence when overlapping labels conflict.</p><div class="stage-tags"><span>Offset-based overlap merge</span><span>Structured label precedence</span></div></div><div class="stage-status">Implemented</div></article>
+            <article class="stage-card"><div class="stage-number">06</div><div class="stage-icon green">▤</div><div class="stage-copy"><div class="stage-meta">PRIVACY-PRESERVING OUTPUT</div><h2>Redact and save sanitized metadata</h2><p>Detected spans are replaced with category masks. PostgreSQL stores the sanitized text, offsets, labels, model IDs, and analysis metadata—not the original input.</p><div class="stage-tags"><span>[REDACTED:CATEGORY]</span><span>Sanitized persistence</span></div></div><div class="stage-status">Implemented</div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-models" data-title="Model ensemble">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONTEXTUAL DETECTION</div><h1>Transformer ensemble</h1><p class="page-lede">Two token classifiers contribute contextual entity scores to a shared soft-voting stage.</p></div><div class="ensemble-pill"><span>2</span> MODEL ENSEMBLE</div></div>
+          <div class="model-grid">
+            <article class="surface model-card"><div class="model-card-top"><span class="model-symbol model-deberta">D</span><span class="configured-badge"><i></i> CONFIGURED</span></div><div class="model-family">TRANSFORMER · TOKEN CLASSIFICATION</div><h2>DeBERTaV3</h2><p>DeBERTa-v3 token-classification checkpoint. Its token-level scores contribute contextual entity predictions to the ensemble.</p><div class="model-id-label">CHECKPOINT</div><code id="deberta-id">Loading…</code><div class="model-footer"><span>Character-aligned scores</span><span>50% ensemble weight</span></div></article>
+            <article class="surface model-card"><div class="model-card-top"><span class="model-symbol model-roberta">R</span><span class="configured-badge"><i></i> CONFIGURED</span></div><div class="model-family">TRANSFORMER · TOKEN CLASSIFICATION</div><h2>RoBERTa</h2><p>RoBERTa token-classification checkpoint. Its independent predictions are combined with DeBERTaV3 through equal-weight soft voting.</p><div class="model-id-label">CHECKPOINT</div><code id="roberta-id">Loading…</code><div class="model-footer"><span>Character-aligned scores</span><span>50% ensemble weight</span></div></article>
+          </div>
+          <div class="notice-strip model-notice"><span class="notice-icon">i</span><p><b>Current model limitation</b> These checkpoints are general NER models, not fine-tuned specifically for all PII categories. The software implements the ensemble workflow; detection quality still needs evaluation on labeled PII data. No accuracy claim is made.</p></div>
+          <article class="surface soft-vote-card"><div class="soft-vote-visual"><div class="vote-model">DeBERTaV3<small>token scores</small></div><span>+</span><div class="vote-model">RoBERTa<small>token scores</small></div><span>=</span><div class="vote-result">Soft-voted scores<small>per character</small></div></div><div><div class="eyebrow">SOFT-VOTING LOGIC</div><h2>Combine before deciding</h2><p>For each character and category, the MVP averages the two model probabilities. The result is compared against the configured category threshold.</p></div></article>
+        </section>
+
+        <section class="page" id="page-thresholds" data-title="Risk thresholds">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> RISK-AWARE SENSITIVITY</div><h1>Category thresholds</h1><p class="page-lede">Configured confidence cutoffs make model sensitivity vary by PII category. Values below are read from the running API.</p></div><div class="threshold-count"><b id="threshold-total">—</b><span>categories</span></div></div>
+          <div class="threshold-intro surface"><span class="threshold-intro-icon">⌁</span><div><b>Higher risk categories use lower cutoffs</b><p>A lower cutoff accepts more model predictions; a higher cutoff requires more confidence. These MVP defaults have not been calibrated on a validation set.</p></div></div>
+          <div class="threshold-grid" id="threshold-grid"><div class="loading-card">Loading configured thresholds…</div></div>
+          <div class="threshold-footnote"><span>i</span><p>Regex matches for structured patterns are supplemental detections and bypass transformer confidence thresholds. Thresholds affect model-produced spans.</p></div>
+        </section>
+
+        <section class="page" id="page-regex" data-title="Regex detection">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STRUCTURED PII COVERAGE</div><h1>Regex supplement</h1><p class="page-lede">Patterns catch common structured formats that transformer predictions may miss.</p></div><div class="regex-count"><b>04</b><span>pattern groups</span></div></div>
+          <div class="regex-grid">
+            <article class="surface regex-card"><div class="regex-top"><span class="regex-icon mail">@</span><span class="regex-type">CONTACT</span></div><h2>Email address</h2><p>Looks for common email address formats.</p><code>name@example.com</code><div class="regex-foot"><span>Supplementary pattern</span><i>Active</i></div></article>
+            <article class="surface regex-card"><div class="regex-top"><span class="regex-icon phone">⌕</span><span class="regex-type">CONTACT</span></div><h2>Phone number</h2><p>Looks for common US phone formats with optional country prefix.</p><code>(212) 555-0199</code><div class="regex-foot"><span>Supplementary pattern</span><i>Active</i></div></article>
+            <article class="surface regex-card"><div class="regex-top"><span class="regex-icon ssn">#</span><span class="regex-type">IDENTIFIER</span></div><h2>Social Security number</h2><p>Looks for nine-digit and hyphenated SSN-shaped strings.</p><code>123-45-6789</code><div class="regex-foot"><span>Supplementary pattern</span><i>Active</i></div></article>
+            <article class="surface regex-card"><div class="regex-top"><span class="regex-icon card">▤</span><span class="regex-type">FINANCIAL</span></div><h2>Credit card number</h2><p>Checks 13–19 digit candidates and applies a Luhn checksum.</p><code>4111 1111 1111 1111</code><div class="regex-foot"><span>Checksum validated</span><i>Active</i></div></article>
+          </div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><b>Format coverage has limits</b> Regex rules only match configured patterns; they do not validate whether every matched number is real or assigned. Review detections before sharing sensitive material.</p></div>
+        </section>
+
+        <section class="page" id="page-redaction" data-title="Fusion & redaction">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> OUTPUT PROTECTION</div><h1>Fuse. Mask. Share safely.</h1><p class="page-lede">The final stages combine overlapping detections and replace them with category labels.</p></div><button class="primary-button" data-go="analyze"><span>Try it with text</span><b>↗</b></button></div>
+          <div class="redaction-demo surface"><div class="demo-column"><div class="demo-label"><span class="demo-dot source-dot"></span> DETECTIONS FUSED BY SPAN</div><div class="demo-text">Email <mark>alex@example.com</mark> or call <mark>(212) 555-0199</mark> about the appointment.</div><div class="demo-caption">Overlapping model and regex spans become one span per sensitive value.</div></div><div class="demo-arrow">→</div><div class="demo-column"><div class="demo-label"><span class="demo-dot safe-dot"></span> REDACTED OUTPUT</div><div class="demo-text safe-text">Email <span class="redaction-token">[REDACTED:EMAIL]</span> or call <span class="redaction-token">[REDACTED:PHONE]</span> about the appointment.</div><div class="demo-caption">Offsets are applied from right to left to preserve span positions.</div></div></div>
+          <div class="redaction-points"><article class="surface"><span>01</span><h2>Offset-based fusion</h2><p>Spans that overlap are merged; regex labels take precedence for structured PII.</p></article><article class="surface"><span>02</span><h2>Category-aware masking</h2><p>Default masks use the form <code>[REDACTED:CATEGORY]</code> so users can see what kind of value was removed.</p></article><article class="surface"><span>03</span><h2>Safe result handling</h2><p>Response and database contain offsets and labels, never the matched source value.</p></article></div>
+        </section>
+
+        <section class="page" id="page-history" data-title="Analysis history">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SANITIZED RECORDS</div><h1>Analysis history</h1><p class="page-lede">Previously saved outputs and detection metadata. Original input text is not stored.</p></div><button class="secondary-button" id="refresh-history">↻ Refresh</button></div>
+          <div class="history-toolbar"><span id="history-total">Loading saved analyses…</span><span class="history-private"><i class="live-dot"></i> Redacted text only</span></div>
+          <div id="history-list" class="history-list"><div class="loading-card">Loading analysis history…</div></div>
+        </section>
+
+        <section class="page" id="page-privacy" data-title="Privacy design">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVACY BY DESIGN</div><h1>Protect the source text</h1><p class="page-lede">The MVP limits what it persists and returns. These implementation choices are not a compliance certification.</p></div><div class="privacy-emblem">◈</div></div>
+          <div class="privacy-grid">
+            <article class="surface privacy-card"><span class="privacy-card-icon green">⌑</span><div class="stage-meta">REQUEST HANDLING</div><h2>Original input stays in memory</h2><p>Text is processed for the duration of the API request. It is not written to the analyses table or included in application logs.</p><span class="privacy-status">IMPLEMENTED IN MVP</span></article>
+            <article class="surface privacy-card"><span class="privacy-card-icon violet">▤</span><div class="stage-meta">DATABASE STORAGE</div><h2>Save sanitized output only</h2><p>PostgreSQL stores redacted text, category labels, confidence, offsets, model IDs, and timestamps for analysis history.</p><span class="privacy-status">IMPLEMENTED IN MVP</span></article>
+            <article class="surface privacy-card"><span class="privacy-card-icon amber">⌑</span><div class="stage-meta">ACCESS CONTROL</div><h2>Authentication is a later phase</h2><p>This local prototype has no user accounts, role controls, or per-user analysis ownership yet.</p><span class="privacy-status planned">PLANNED</span></article>
+            <article class="surface privacy-card"><span class="privacy-card-icon coral">✓</span><div class="stage-meta">COMPLIANCE</div><h2>Designed for privacy workflows</h2><p>The architecture supports sanitization use cases, but this MVP is not a GDPR or HIPAA compliance determination.</p><span class="privacy-status planned">REQUIRES REVIEW</span></article>
+          </div>
+          <div class="privacy-note-box"><b>Before production</b><p>Add authentication, access controls, retention and deletion rules, TLS, encrypted backups, monitoring, and a documented security review.</p></div>
+        </section>
+
+        <footer class="app-footer"><span>PII Detection &amp; Privacy Preservation · MVP</span><span>Made with FastAPI + PostgreSQL <i>·</i> <a href="/docs" target="_blank" rel="noreferrer">API docs ↗</a></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
